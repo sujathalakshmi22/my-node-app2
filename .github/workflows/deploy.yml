@@ -1,4 +1,4 @@
-name: Simple Deploy
+name: Hello World Workflow
 
 on:
   push:
@@ -6,20 +6,9 @@ on:
       - main
 
 jobs:
-  deploy:
+  say-hello:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - name: SSH and deploy
-        uses: appleboy/ssh-action@v0.1.8
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SSH_PORT || 22 }}
-          script: |
-            cd ${{ secrets.DEPLOY_PATH }}
-            git pull origin main
-            npm install --only=production
-            pm2 restart myapp || pm2 start index.js --name myapp
+      - name: Say hello
+        run: echo "Hello, world! The workflow is working!"
 
